@@ -1,0 +1,21 @@
+model DayRecord {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  monthRecordId Int
+  date          DateTime
+  year          Int
+  month         Int
+  fajr          String   @default("pending")
+  zohar         String   @default("pending")
+  asar          String   @default("pending")
+  maghrib       String   @default("pending")
+  isha          String   @default("pending")
+  allCompleted  Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id])
+  monthRecord MonthRecord @relation(fields: [monthRecordId], references: [id])
+
+  @@index([userId, year, month])
+  @@index([userId, date])
+}

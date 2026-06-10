@@ -1,0 +1,27 @@
+enum SetupStatus {
+  Pending
+  Completed
+  Inprogress
+}
+
+model User {
+  id          Int         @id @default(autoincrement())
+  name        String      @db.VarChar(100)
+  email       String      @unique @db.VarChar(150)
+  password    String      @db.VarChar(255)
+  dateOfBirth DateTime    @map("date_of_birth") @db.Date
+  balighAge   Int         @map("baligh_age")
+  balighYear  Int         @map("baligh_year")
+  setupStatus SetupStatus @default(Pending) @map("setup_status")
+  createdAt   DateTime    @default(now()) @map("created_at")
+
+
+   // ── Relations ──────────────────────
+  yearRecords  YearRecord[]
+  monthRecords MonthRecord[]
+  dayRecords   DayRecord[]
+  qazaSummary  QazaSummary?
+ 
+ 
+  @@map("users")
+}

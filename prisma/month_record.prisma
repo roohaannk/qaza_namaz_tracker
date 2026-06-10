@@ -1,0 +1,16 @@
+model MonthRecord {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  yearRecordId Int
+  year         Int
+  month        Int
+  status       String   @default("pending")
+  isExpanded   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id])
+  yearRecord YearRecord @relation(fields: [yearRecordId], references: [id])
+  dayRecords DayRecord[]
+
+  @@index([userId, year, month])
+}

@@ -1,0 +1,19 @@
+model QazaSummary {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @unique
+  totalRemaining   Int      @default(0)
+  totalCompleted   Int      @default(0)
+  fajrRemaining    Int      @default(0)
+  fajrCompleted    Int      @default(0)
+  zoharRemaining   Int      @default(0)
+  zoharCompleted   Int      @default(0)
+  asarRemaining    Int      @default(0)
+  asarCompleted    Int      @default(0)
+  maghribRemaining Int      @default(0)
+  maghribCompleted Int      @default(0)
+  ishaRemaining    Int      @default(0)
+  ishaCompleted    Int      @default(0)
+  lastUpdated      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
